@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Calendar - Smart Event Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/ui-lightness/jquery-ui.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="calendar-page">
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EventManager</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="calendar.html" class="active">Calendar</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <button id="user-menu-toggle">
+                        <i class="fas fa-user"></i>
+                        <span id="user-name">Guest</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="login.html" id="login-link">Login</a>
+                        <a href="register.html" id="register-link">Register</a>
+                        <a href="profile.html" id="profile-link" style="display: none;">Profile</a>
+                        <a href="#" id="logout-link" style="display: none;">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="calendar-page">
+        <div class="container">
+            <div class="calendar-header">
+                <h2>Event Calendar</h2>
+                <p>Browse events by date</p>
+            </div>
+            
+            <div class="calendar-content">
+                <div class="calendar-sidebar">
+                    <div class="upcoming-events">
+                        <h3>Upcoming Events</h3>
+                        <div class="events-list" id="upcoming-events-list">
+                            <!-- Upcoming events will be dynamically inserted here -->
+                            <div class="event-item">
+                                <h4>Tech Conference 2025</h4>
+                                <p class="event-date"><i class="fas fa-calendar"></i> September 15, 2025</p>
+                                <p class="event-location"><i class="fas fa-map-marker-alt"></i> Convention Center</p>
+                                <button class="btn outline small">View Details</button>
+                            </div>
+                            
+                            <div class="event-item">
+                                <h4>Summer Music Festival</h4>
+                                <p class="event-date"><i class="fas fa-calendar"></i> August 22, 2025</p>
+                                <p class="event-location"><i class="fas fa-map-marker-alt"></i> Central Park</p>
+                                <button class="btn outline small">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calendar-main">
+                    <div id="event-calendar"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>EventManager</h2>
+                    <p>Managing events made simple</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@eventmanager.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EventManager. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

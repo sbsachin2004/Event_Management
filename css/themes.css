@@ -1,0 +1,128 @@
+/* Light Theme (Default) */
+:root {
+    --primary-color: #3498db;
+    --primary-color-light: #5dade2;
+    --primary-color-dark: #2980b9;
+    --secondary-color: #2ecc71;
+    --secondary-color-dark: #27ae60;
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --text-muted: #777777;
+    --heading-color: #222222;
+    --border-color: #e0e0e0;
+    --header-bg: #ffffff;
+    --footer-bg: #f8f9fa;
+    --footer-text: #666666;
+    --footer-heading: #333333;
+    --footer-border: #e0e0e0;
+    --card-bg: #ffffff;
+    --section-bg: #f8f9fa;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --primary-color: #3498db;
+    --primary-color-light: #5dade2;
+    --primary-color-dark: #2980b9;
+    --secondary-color: #2ecc71;
+    --secondary-color-dark: #27ae60;
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --text-muted: #aaaaaa;
+    --heading-color: #ffffff;
+    --border-color: #333333;
+    --header-bg: #1e1e1e;
+    --footer-bg: #1e1e1e;
+    --footer-text: #aaaaaa;
+    --footer-heading: #ffffff;
+    --footer-border: #333333;
+    --card-bg: #1e1e1e;
+    --section-bg: #1a1a1a;
+}
+
+/* Ensure dark theme is applied to all elements */
+[data-theme="dark"] body,
+[data-theme="dark"] header,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .event-card,
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea,
+[data-theme="dark"] .search-box input,
+[data-theme="dark"] .filters select,
+[data-theme="dark"] .filters input[type="date"],
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Specific dark theme adjustments */
+[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+[data-theme="dark"] .event-category {
+    background-color: var(--primary-color-dark);
+}
+
+[data-theme="dark"] .btn.primary {
+    background-color: var(--primary-color);
+}
+
+[data-theme="dark"] .btn.primary:hover {
+    background-color: var(--primary-color-light);
+}
+
+[data-theme="dark"] .btn.secondary {
+    background-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .btn.secondary:hover {
+    background-color: var(--secondary-color-dark);
+}
+
+[data-theme="dark"] .btn-outline {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+    background-color: var(--primary-color);
+}
+
+[data-theme="dark"] .pagination button {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .pagination button:hover,
+[data-theme="dark"] .pagination button.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .progress-bar {
+    background-color: var(--border-color);
+}
+
+[data-theme="dark"] #loading-screen {
+    background-color: var(--bg-color);
+}
+
+/* Theme transition for smooth switching */
+body,
+header,
+.modal-content,
+.event-card,
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-box input,
+.filters select,
+.filters input[type="date"],
+.dropdown-menu,
+.btn,
+.pagination button {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}

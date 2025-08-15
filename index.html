@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Event Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="home-page">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p>Loading events...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EventManager</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="calendar.html">Calendar</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <button id="user-menu-toggle">
+                        <i class="fas fa-user"></i>
+                        <span id="user-name">Guest</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="login.html" id="login-link">Login</a>
+                        <a href="register.html" id="register-link">Register</a>
+                        <a href="profile.html" id="profile-link" style="display: none;">Profile</a>
+                        <a href="#" id="logout-link" style="display: none;">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Discover Amazing Events</h1>
+            <p>Find and register for the best events happening near you</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search events...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="filters">
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Concert">Concert</option>
+                    <option value="Workshop">Workshop</option>
+                </select>
+                <select id="location-filter">
+                    <option value="">All Locations</option>
+                    <option value="Convention Center">Convention Center</option>
+                    <option value="Central Park">Central Park</option>
+                    <option value="Business Hub">Business Hub</option>
+                    <option value="Downtown Gallery">Downtown Gallery</option>
+                    <option value="Community Park">Community Park</option>
+                    <option value="Culinary School">Culinary School</option>
+                </select>
+                <input type="date" id="date-filter" placeholder="Filter by date">
+                <button id="reset-filters">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <div class="results-count">
+                    <span id="event-count">0</span> events found
+                </div>
+            </div>
+            <div class="events-grid" id="events-container">
+                <!-- Event cards will be dynamically inserted here -->
+            </div>
+            <div class="pagination" id="pagination-container">
+                <!-- Pagination will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details Modal -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-nav">
+                <button id="prev-event"><i class="fas fa-chevron-left"></i></button>
+                <button id="next-event"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="event-image">
+                    <img id="modal-event-image" src="" alt="Event Image">
+                </div>
+                <div class="event-details">
+                    <h2 id="modal-event-title"></h2>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="modal-event-date"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="modal-event-time"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="modal-event-location"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span id="modal-event-category"></span>
+                        </div>
+                    </div>
+                    <div class="event-description">
+                        <p id="modal-event-description"></p>
+                    </div>
+                    <div class="event-organizer">
+                        <h3>Organized by</h3>
+                        <p id="modal-event-organizer"></p>
+                    </div>
+                    <div class="event-registration">
+                        <button id="register-btn" class="btn primary">Register for Event</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-reg">&times;</span>
+            <div class="modal-body">
+                <h2>Register for Event</h2>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required>
+                        <span class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-attendees">Number of Attendees</label>
+                        <select id="reg-attendees">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-requirements">Special Requirements</label>
+                        <textarea id="reg-requirements" rows="3"></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="reg-terms" required>
+                        <label for="reg-terms">I agree to the terms and conditions</label>
+                        <span class="error-message"></span>
+                    </div>
+                    <button type="submit" class="btn primary">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>EventManager</h2>
+                    <p>Managing events made simple</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="calendar.html">Calendar</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> info@eventmanager.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EventManager. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
